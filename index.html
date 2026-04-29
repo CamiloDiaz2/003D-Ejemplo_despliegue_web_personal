@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Arana | Creative Technologist</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-core': '#050505',
+                        'neon-green': '#00ff9d',
+                        'neon-purple': '#bc13fe',
+                        'neon-orange': '#ff6b00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #f8fafc; overflow-x: hidden; }
+        
+        /* Skeleton Animation */
+        .skeleton {
+            background: linear-gradient(90deg, #121212 25%, #1a1a1a 50%, #121212 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Hama Bead Glow Effect */
+        .hama-grid {
+            background-image: radial-gradient(circle, #222 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .hama-piece:hover {
+            box-shadow: 0 0 15px #ff6b00;
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cyber-border {
+            position: relative;
+            border-left: 2px solid #00ff9d;
+        }
+
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+<div id="app" v-cloak>
+    <nav class="fixed w-full z-[100] glass border-b border-white/5 py-4 px-8 flex justify-between items-center">
+        <div class="font-mono font-bold text-xl tracking-tighter">
+            <span class="text-neon-green">ALEX</span>ARANA<span class="animate-pulse">_</span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-mono text-xs uppercase tracking-widest">
+            <a href="#about" class="hover:text-neon-green transition">Bio</a>
+            <a href="#projects" class="hover:text-neon-purple transition">Unity_Labs</a>
+            <a href="#sidequests" class="hover:text-neon-orange transition">Side_Quests</a>
+        </div>
+    </nav>
+
+    <header class="min-h-screen flex flex-col justify-center items-center px-6 relative">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+        
+        <div class="z-10 text-center">
+            <div class="inline-block px-3 py-1 mb-6 border border-neon-green/30 rounded-full bg-neon-green/5">
+                <span class="text-neon-green font-mono text-[10px] tracking-widest uppercase">Sistema Operativo v3.0 listo</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-4">
+                DEVELOPER <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-green via-neon-purple to-neon-orange italic">
+                    {{ typeWriterText }}
+                </span>
+            </h1>
+            <p class="text-gray-400 font-mono text-sm max-w-lg mx-auto mt-6">
+                Construyendo atmósferas digitales de terror y estructuras físicas átomo por átomo.
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce">
+            <i data-lucide="chevron-down" class="text-gray-600"></i>
+        </div>
+    </header>
+
+    <section id="about" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-bold mb-8 cyber-border pl-6 uppercase">La Arquitectura del Ritmo</h2>
+                <div class="space-y-6 text-gray-400 text-lg leading-relaxed">
+                    <p>
+                        Entiendo el código no como una secuencia de comandos, sino como una **partitura técnica**. Mis 10 años frente al piano me han otorgado la disciplina necesaria para entender que un gran sistema (o una gran obra de Chopin) se construye sobre la precisión milimétrica y el ritmo constante. Esta mentalidad es la que aplico al desarrollo en Unity, donde el terror psicológico depende de una sincronía perfecta entre el código, el sonido y la tensión.
+                    </p>
+                    <p>
+                        Mi faceta emprendedora con los **Hama Beads** es el puente tangible de mi creatividad. Allí, la paciencia del "píxel a píxel" se convierte en productos físicos para una comunidad que valora el detalle. Desde gestionar stands en convenciones hasta optimizar scripts en C#, mi vida es un bucle de mejora continua apoyado por un entrenamiento físico riguroso que mantiene mi mente enfocada en el siguiente nivel.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                <div v-for="skill in skills" :key="skill.name" 
+                     class="glass p-6 rounded-lg group hover:border-neon-green/50 transition-all duration-500">
+                    <div class="text-neon-green mb-4 opacity-70 group-hover:opacity-100 transition">
+                        <i :data-lucide="skill.icon"></i>
+                    </div>
+                    <h3 class="font-mono text-sm font-bold text-white mb-1 uppercase tracking-tighter">{{ skill.name }}</h3>
+                    <div class="w-full bg-white/5 h-[2px]">
+                        <div class="bg-neon-green h-full" :style="{ width: skill.level }"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 bg-[#080808] border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16 flex justify-between items-end" data-aos="fade-up">
+                <div>
+                    <h2 class="text-5xl font-bold tracking-tighter uppercase">Unity_Horror_Labs</h2>
+                    <p class="text-neon-purple font-mono text-xs mt-2 uppercase tracking-widest">// 3 años de experimentación atmosférica</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div v-for="(project, index) in projects" :key="index" 
+                     class="group bg-dark-core rounded-2xl overflow-hidden border border-white/5 hover:border-neon-purple/40 transition-all"
+                     data-aos="fade-up" :data-aos-delay="index * 150">
+                    <div class="h-64 skeleton flex items-center justify-center relative overflow-hidden">
+                        <i data-lucide="ghost" class="text-white/5 w-20 h-20 group-hover:scale-110 transition duration-700"></i>
+                        <div class="absolute top-4 right-4 bg-black/80 px-3 py-1 rounded-md border border-neon-purple/30 text-[10px] text-neon-purple font-mono uppercase">
+                            Unity & C#
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 font-mono group-hover:text-neon-purple transition italic">>> {{ project.title }}</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            {{ project.description }}
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span v-for="tag in project.tags" class="text-[9px] font-mono bg-white/5 px-2 py-1 rounded text-gray-500 border border-white/5 uppercase">
+                                {{ tag }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sidequests" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="glass rounded-3xl p-10 relative overflow-hidden group" data-aos="zoom-in-right">
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-12">
+                        <i data-lucide="music" class="text-neon-purple w-12 h-12"></i>
+                        <span class="font-mono text-xs text-gray-500 uppercase tracking-widest">10 Years Mastery</span>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">The Ivory Logic</h3>
+                    <p class="text-gray-400 mb-8 italic">Pianista clásico especializado en la era romántica. El ritmo es mi debugger interno.</p>
+                    
+                    <div class="flex items-end space-x-1 h-12">
+                        <div v-for="i in 12" :key="i" 
+                             class="flex-1 bg-white/10 hover:bg-neon-purple transition-all duration-300 rounded-sm cursor-pointer"
+                             :style="{ height: Math.random() * 100 + '%' }"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-10 relative overflow-hidden group border-neon-orange/20" data-aos="zoom-in-left">
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-12">
+                        <i data-lucide="component" class="text-neon-orange w-12 h-12"></i>
+                        <span class="font-mono text-xs text-gray-500 uppercase tracking-widest">Pixel Artisan</span>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Bead Engineering</h3>
+                    <p class="text-gray-400 mb-8 italic">Arte en Hama Beads. De la pantalla al stand físico. Paciencia nivel experto.</p>
+                    
+                    <div class="grid grid-cols-8 gap-1 hama-grid p-2 rounded-lg bg-black/40">
+                        <div v-for="i in 32" :key="i" class="w-full aspect-square bg-white/5 rounded-full hama-piece transition-all cursor-crosshair"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 text-center bg-dark-core">
+        <div class="max-w-2xl mx-auto px-6" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-6 italic">¿Iniciamos el proceso?</h2>
+            <div class="flex flex-col md:flex-row gap-4 mb-12">
+                <input type="email" placeholder="TU_EMAIL@PROTOCOLO.COM" class="flex-1 bg-white/5 border border-white/10 rounded-lg px-6 py-4 font-mono text-sm focus:outline-none focus:border-neon-green transition">
+                <button class="bg-neon-green text-black font-bold px-8 py-4 rounded-lg hover:scale-105 transition uppercase text-sm tracking-widest">Enviar</button>
+            </div>
+            <div class="flex justify-center space-x-8 mb-8 text-gray-500">
+                <a href="#" class="hover:text-neon-green transition font-mono text-xs uppercase">Github</a>
+                <a href="#" class="hover:text-neon-purple transition font-mono text-xs uppercase">LinkedIn</a>
+                <a href="#" class="hover:text-neon-orange transition font-mono text-xs uppercase">Behance</a>
+            </div>
+            <p class="text-[10px] font-mono text-gray-700 uppercase tracking-widest">Built with Vue 3 CDN & Tailwind // © 2026 Alex Arana</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+    const { createApp, ref, onMounted } = Vue;
+
+    createApp({
+        setup() {
+            // EFECTO TYPING
+            const words = ["Unity Developer", "Pianist", "Pixel Artist", "Fitness Geek"];
+            const typeWriterText = ref("");
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            const type = () => {
+                const currentWord = words[wordIndex];
+                if (isDeleting) {
+                    typeWriterText.value = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typeWriterText.value = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let speed = isDeleting ? 50 : 150;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    isDeleting = true;
+                    speed = 2000;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    speed = 500;
+                }
+                setTimeout(type, speed);
+            };
+
+            // DATA
+            const skills = [
+                { name: 'Unity / C#', level: '90%', icon: 'gamepad-2' },
+                { name: 'Python', level: '75%', icon: 'code-2' },
+                { name: 'Java', level: '70%', icon: 'box' },
+                { name: 'Git / GitHub', level: '85%', icon: 'git-branch' },
+                { name: 'VS Code Mastery', level: '95%', icon: 'terminal' },
+                { name: 'Event Management', level: '80%', icon: 'layout' }
+            ];
+
+            const projects = [
+                {
+                    title: "Echoes of Silence",
+                    description: "Experiencia de terror atmosférico donde el jugador debe navegar una mansión victoriana usando solo el eco de notas de piano. Implementación de audio espacial 3D avanzada.",
+                    tags: ["Unity", "C#", "FMOD", "Horror"]
+                },
+                {
+                    title: "The Weaver's Attic",
+                    description: "Juego de puzzles de terror psicológico inspirado en el pixel art. Las mecánicas se basan en 'tejer' la realidad usando patrones similares a Hama Beads para escapar de una entidad.",
+                    tags: ["2D Light System", "Custom Shaders", "C#"]
+                },
+                {
+                    title: "Vascular",
+                    description: "Simulador de horror corporal en primera persona enfocado en el ritmo cardiaco (fitness tracking integration). La tensión del juego escala con tu pulso real.",
+                    tags: ["Unity", "API Integration", "Procedural"]
+                }
+            ];
+
+            onMounted(() => {
+                AOS.init({ duration: 1000, once: true });
+                type();
+                lucide.createIcons(); // Inicializa iconos de Lucide
+            });
+
+            return {
+                typeWriterText,
+                skills,
+                projects
+            };
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>
